@@ -1,0 +1,59 @@
+name: Publish astro-explain-code
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'Explain.astro'
+      - 'client.mjs'
+      - 'question.mjs'
+      - '4o2.mjs'
+      - 'style.css'
+      - 'try.html'
+      - 'README.md'
+      - 'LICENSE'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    concurrency: publish-astro-explain-code
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Ensure npm 11.6+ for OIDC Trusted Publishing
+        run: npm install -g npm@latest
+
+      - name: Verify JavaScript modules and package contents
+        run: |
+          node --check 4o2.mjs client.mjs question.mjs
+          npm pack --dry-run
+
+      - name: Publish via OIDC if version is not yet on npm
+        run: |
+          set -euo pipefail
+          ver=$(node -p "require('./package.json').version")
+          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/astro-explain-code/${ver}")
+          if [ "$code" = "404" ]; then
+            npm publish --access public --provenance
+          elif [ "$code" = "200" ]; then
+            echo "astro-explain-code@${ver} is already published."
+          else
+            echo "Unexpected registry status: ${code}" >&2
+            exit 1
+          fi

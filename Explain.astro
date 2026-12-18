@@ -1,0 +1,24 @@
+---
+import './style.css'
+interface Props {
+  /** Stable slug, unique on this page. */
+  id: string
+  /** Permit a reader to send this one public block after review. */
+  shared?: boolean
+  /** Show a reusable MDX example inside the disclosure. */
+  recipe?: boolean
+}
+const { id, shared = false, recipe = false } = Astro.props
+if (!/^[a-z][a-z0-9-]{0,47}$/.test(id) || typeof id !== 'string') {
+  throw Error('Give Explain a unique lowercase id, e.g. id="cache".')
+}
+if (typeof shared !== 'boolean' || typeof recipe !== 'boolean') {
+  throw Error('Use boolean props, such as shared={false}.')
+}
+---
+<astro-explain-code data-block={id} data-shared={shared ? 'yes' : undefined} data-recipe={recipe ? 'yes' : undefined}>
+  <slot />
+</astro-explain-code>
+<script>
+  import './client.mjs'
+</script>

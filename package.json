@@ -1,0 +1,42 @@
+{
+  "name": "astro-explain-code",
+  "version": "0.1.0",
+  "description": "Explain code blocks in Astro and Starlight. Link to line numbers, copy a prompt, or ask AI about one public example with 4O2.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "astro-component",
+    "utility",
+    "starlight",
+    "mdx",
+    "code-blocks",
+    "line-links",
+    "4o2"
+  ],
+  "exports": {
+    ".": "./Explain.astro"
+  },
+  "files": [
+    "Explain.astro",
+    "client.mjs",
+    "question.mjs",
+    "4o2.mjs",
+    "style.css",
+    "try.html"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./client.mjs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YunongDai2005/astro-explain-code.git"
+  },
+  "homepage": "https://github.com/YunongDai2005/astro-explain-code#readme",
+  "bugs": {
+    "url": "https://github.com/YunongDai2005/astro-explain-code/issues"
+  }
+}

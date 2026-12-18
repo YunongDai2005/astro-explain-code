@@ -1,0 +1,46 @@
+astro-explain-code {display:block;min-width:0;margin-block:1.4rem}
+astro-explain-code .aec-num {
+  display:inline-block; width:2.6em; text-align:right; padding-inline-end:.85em;
+  color:inherit; opacity:.74; user-select:none; text-decoration:none !important;
+  cursor:pointer; font-variant-numeric:tabular-nums; box-sizing:border-box;
+}
+astro-explain-code .aec-num::before {content:attr(data-n)}
+astro-explain-code .aec-num:hover, astro-explain-code .aec-num:focus-visible {opacity:1;text-decoration:underline !important}
+astro-explain-code .aec-focus {
+  background:color-mix(in srgb, currentColor 11%, transparent);
+  outline:1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+astro-explain-code .aec-row {scroll-margin-top:28vh}
+astro-explain-code .aec-row.aec-focus .aec-num {opacity:1;font-weight:700}
+astro-explain-code .aec-ui, astro-explain-code .aec-ui * {
+  box-sizing:border-box; margin:0; color:inherit; font:inherit; letter-spacing:normal;
+  text-transform:none; line-height:1.5; min-width:0; overflow-wrap:anywhere;
+}
+astro-explain-code .aec-ui {
+  --aec-rule:color-mix(in srgb, currentColor 24%, transparent);
+  --aec-wash:color-mix(in srgb, currentColor 5%, transparent);
+  font: .92rem/1.5 system-ui,sans-serif; padding-block:.55rem;
+}
+astro-explain-code .aec-ui [hidden] {display:none !important}
+astro-explain-code .aec-strip {display:flex;align-items:center;gap:.48rem;flex-wrap:wrap}
+astro-explain-code .aec-ui :is(button,summary) {
+  border:1px solid var(--aec-rule); border-radius:.48rem; background:transparent; cursor:pointer;
+  padding:.44rem .72rem; font-weight:550; font-size:.88rem; min-height:2.5rem;
+}
+astro-explain-code .aec-ui :is(summary,button:not(:disabled)):hover {background:var(--aec-wash)}
+astro-explain-code .aec-ui :focus-visible {outline:2px solid currentColor;outline-offset:3px}
+astro-explain-code .aec-ui button:disabled {cursor:default;opacity:.62}
+astro-explain-code .aec-ui button.aec-send {background:#06634e;color:white;border-color:#06634e}
+astro-explain-code .aec-ui button.aec-send:enabled:hover {background:#05473a}
+astro-explain-code .aec-title {margin-right:auto;font-size:.88rem;font-weight:650}
+astro-explain-code .aec-body {border-top:1px solid var(--aec-rule);margin-top:.65rem; padding:.7rem 0 0; display:grid;gap:.68rem}
+astro-explain-code .aec-ui summary {border:0; padding-inline:0;width:fit-content;font-size:.84rem;min-height:1.8rem}
+astro-explain-code .aec-ui textarea {
+  display:block; width:100%;resize:vertical; padding:.7rem; border:1px solid var(--aec-rule);
+  border-radius:.4rem; background:var(--aec-wash); font: .84rem/1.5 ui-monospace,monospace;
+  white-space:pre-wrap;overflow:auto;tab-size:2;field-sizing:content;min-height:4rem;max-height:min(26rem,55vh);
+}
+astro-explain-code .aec-reply {white-space:pre-wrap; border-inline-start:3px solid #209573;padding:.2rem .9rem}
+astro-explain-code .aec-reply:empty {display:none}
+astro-explain-code .aec-sub {font-size:.84rem;line-height:1.55}
+astro-explain-code .aec-sub:not(:empty){padding-top:.25rem}
